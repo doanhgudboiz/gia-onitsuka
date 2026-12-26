@@ -41,6 +41,7 @@ def read_shoes(page):
             "model": html.unescape(title[1]).strip(),
             "color": color["label"],
             "url": next((url_of[p] for p in products if p in url_of), None),
+            "image": next((config["images"][p][0]["img"].split("?")[0] for p in products if config["images"].get(p)), None),
             "price": cheapest["finalPrice"]["amount"],
             "full_price": cheapest["oldPrice"]["amount"],
             "sizes": sorted({size_of[p] for p in products if in_stock.get(p)}),

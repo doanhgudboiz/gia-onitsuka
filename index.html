@@ -20,7 +20,7 @@ header{background:var(--vang) linear-gradient(115deg,transparent 0 calc(100% - 9
 h1,h2,h3,.gia,.size button{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.05}
 h1{font-size:clamp(44px,12vw,72px);max-width:6.2em;text-wrap:balance}
 #tin{margin-top:12px;font-weight:600;max-width:min(30ch,100% - 92px)}
-.chon{background:var(--vang);padding-bottom:22px}
+.chon{margin-top:-1px;background:var(--vang);padding-bottom:22px}
 .chon h2{font-size:25px;margin-bottom:10px}
 .size{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:7px}
 .size button{height:46px;border:2px solid var(--den);background:transparent;color:var(--den);font-size:23px;border-radius:0;cursor:pointer}
@@ -66,9 +66,9 @@ const NGOAI = [
 ];
 const $ = id => document.getElementById(id);
 const so = n => String(n).replace(".", ",");
-const euro = n => (Number.isInteger(n) ? n : n.toFixed(2).replace(".", ",")) + " €";
+const euro = n => (Number.isInteger(n) ? n : n.toFixed(2).replace(".", ",")) + "\u00a0€";
 const ngay = d => { const [, m, day] = d.split("-"); return `${+day}/${+m}`; };
-const hoaDau = s => s.toLowerCase().replace(/(^|[\s/-])\S/g, c => c.toUpperCase());
+const hoaDau = s => s.toLowerCase().replace(/(^|[\s/-])\S/g, c => c.toUpperCase()).replace(/\bSd\b/, "SD");
 function the(ten, thuoc = {}, ...con) {
   const e = Object.assign(document.createElement(ten), thuoc);
   e.append(...con);
@@ -105,7 +105,7 @@ function ve() {
   $("mau").replaceChildren(...[...theoMau].flatMap(([mau, doi]) => [
     the("h3", {}, hoaDau(mau), the("span", {className: "gia"}, (doi.at(-1).price > doi[0].price ? "từ " : "") + euro(doi[0].price))),
     the("div", {className: "luoi"}, ...doi.map(s => the("a", {href: s.url, target: "_blank", rel: "noopener"},
-      the("img", {loading: "lazy", alt: "", src: `https://images.asics.com/is/image/asics/${s.sku.replace(".", "_")}_SR_RT_GLB?qlt=80&wid=350&hei=250&bgc=255,255,255&resMode=bisharp`}),
+      ...s.image ? [the("img", {loading: "lazy", alt: "", src: `${s.image}?qlt=80&wid=350&hei=250&bgc=255,255,255&resMode=bisharp`})] : [],
       the("b", {}, hoaDau(s.color)),
       dangGiam(s) ? the("span", {className: "giam"}, `${euro(s.price)}, trước là ${euro(giaTruoc(s))}`) : the("span", {}, euro(s.price)),
       ...size ? [] : [the("span", {}, s.sizes.length > 6 ? `${s.sizes.length} size, ${so(s.sizes[0])} đến ${so(s.sizes.at(-1))}` : `Size ${s.sizes.map(so).join("; ")}`)],
