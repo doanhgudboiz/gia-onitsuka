@@ -37,7 +37,7 @@ section>h2{font-size:34px}
 .gia{font-size:30px;white-space:nowrap}
 .gia i{font:400 16px Barlow,sans-serif}
 .mau h3{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--den);padding:14px 0 8px;font-size:28px}
-.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;padding-bottom:28px}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px 14px;padding-bottom:28px}
 .luoi a{color:inherit;text-decoration:none;font-size:16px;line-height:1.3}
 .luoi img{display:block;width:100%;aspect-ratio:7/5;object-fit:contain;background:#fff}
 .luoi b{font-weight:600}
@@ -101,7 +101,9 @@ function ve() {
     the("b", {}, o.ten), the("span", {className: "gia"}, o.gia, ...o.ship ? [the("i", {}, " + ship")] : []),
     the("small", {}, `${size ? "" : `Size ${o.size.map(so).join("; ")}. `}${o.cho}`))) : [the("p", {}, `Chưa thấy chỗ nào đáng tin bán size ${so(size)} rẻ hơn web hãng.`)]);
 
-  const theoMau = Map.groupBy(vua, s => s.model);
+  // Không dùng Map.groupBy: iPhone dưới iOS 17.4 không có.
+  const theoMau = new Map();
+  for (const s of vua) theoMau.set(s.model, [...theoMau.get(s.model) || [], s]);
   $("mau").replaceChildren(...[...theoMau].flatMap(([mau, doi]) => [
     the("h3", {}, hoaDau(mau), the("span", {className: "gia"}, (doi.at(-1).price > doi[0].price ? "từ " : "") + euro(doi[0].price))),
     the("div", {className: "luoi"}, ...doi.map(s => the("a", {href: s.url, target: "_blank", rel: "noopener"},
