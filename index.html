@@ -51,7 +51,7 @@ footer a{color:var(--vang)}
 <header><div class="w"><h1>Giá Onitsuka ở Pháp</h1><p id="tin" aria-live="polite">Đang đọc giá…</p></div></header>
 <div class="chon"><div class="w"><h2>Chọn size</h2><div class="size" id="size"></div></div></div>
 <main class="w">
-<section class="ngoai"><h2>Rẻ hơn web hãng</h2><p class="phu">Giá xem tay ngày 26/12/2026. Mỗi màu còn size khác nhau, bấm vào để xem.</p><div id="ngoai"></div></section>
+<section class="ngoai"><h2>Chỗ khác</h2><p class="phu">Giá xem tay ngày 26/12/2026. Mỗi màu còn size khác nhau, bấm vào để xem.</p><div id="ngoai"></div></section>
 <section class="mau"><h2>Web của hãng</h2><p class="phu" id="doc"></p><div id="mau"></div></section>
 </main>
 <footer><div class="w"><p>Né web onitsukatigerfr.fr, và mấy đôi mới 60 đến 75 € người lạ bán trên Vinted với eBay. Dễ dính fake.</p><p>Trang này do một người tự làm, không phải của Onitsuka Tiger. <a href="https://github.com/doanhgudboiz/gia-onitsuka">Xem code</a></p></div></footer>
@@ -99,7 +99,7 @@ function ve() {
   const ngoai = NGOAI.filter(o => !size || o.size.includes(size));
   $("ngoai").replaceChildren(...ngoai.length ? ngoai.map(o => the("a", {href: o.url, target: "_blank", rel: "noopener"},
     the("b", {}, o.ten), the("span", {className: "gia"}, o.gia, ...o.ship ? [the("i", {}, " + ship")] : []),
-    the("small", {}, `${size ? "" : `Size ${o.size.map(so).join("; ")}. `}${o.cho}`))) : [the("p", {}, `Chưa thấy chỗ nào đáng tin bán size ${so(size)} rẻ hơn.`)]);
+    the("small", {}, `${size ? "" : `Size ${o.size.map(so).join("; ")}. `}${o.cho}`))) : [the("p", {}, `Chưa thấy chỗ nào đáng tin bán size ${so(size)} rẻ hơn web hãng.`)]);
 
   const theoMau = Map.groupBy(vua, s => s.model);
   $("mau").replaceChildren(...[...theoMau].flatMap(([mau, doi]) => [
